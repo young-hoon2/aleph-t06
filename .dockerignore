@@ -1,0 +1,12 @@
+.git
+.idea
+.gradle
+build
+out
+.env
+.env.*
+application-local.*
+**/application-local.*
+*.log
+private-evidence
+pds-export*.json

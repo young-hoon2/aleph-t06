@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "task": "T06",
+  "database": "PostgreSQL",
+  "schema_file": "src/main/resources/schema.sql",
+  "timezone": "Asia/Seoul",
+  "duration_unit": "minute",
+  "tables": [
+    {
+      "name": "pds_plans",
+      "primary_key": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint identity PK",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "varchar(150)",
+          "nullable": false
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "priority",
+          "type": "varchar(8)",
+          "nullable": false
+        },
+        {
+          "name": "success_criteria",
+          "type": "varchar(1000)",
+          "nullable": false
+        },
+        {
+          "name": "estimated_minutes",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "carryover",
+          "type": "varchar(1000)",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "pds_plan_versions",
+      "primary_key": [
+        "plan_id",
+        "version"
+      ],
+      "columns": [
+        {
+          "name": "plan_id",
+          "type": "bigint FK pds_plans.id",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "varchar(150)",
+          "nullable": false
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "priority",
+          "type": "varchar(8)",
+          "nullable": false
+        },
+        {
+          "name": "success_criteria",
+          "type": "varchar(1000)",
+          "nullable": false
+        },
+        {
+          "name": "estimated_minutes",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "carryover",
+          "type": "varchar(1000)",
+          "nullable": false
+        },
+        {
+          "name": "saved_at",
+          "type": "timestamptz",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "pds_tasks",
+      "primary_key": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint identity PK",
+          "nullable": false
+        },
+        {
+          "name": "plan_id",
+          "type": "bigint FK pds_plans.id",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "varchar(150)",
+          "nullable": false
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "nullable": false
+        },
+        {
+          "name": "priority",
+          "type": "varchar(8)",
+          "nullable": false
+        },
+        {
+          "name": "tag",
+          "type": "varchar(100)",
+          "nullable": false
+        },
+        {
+          "name": "estimated_minutes",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamptz nullable",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "pds_executions",
+      "primary_key": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint identity PK",
+          "nullable": false
+        },
+        {
+          "name": "task_id",
+          "type": "bigint FK pds_tasks.id",
+          "nullable": false
+        },
+        {
+          "name": "request_id",
+          "type": "uuid unique",
+          "nullable": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "ended_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "actual_minutes",
+          "type": "integer",
+          "nullable": false
+        },
+        {
+          "name": "blocker",
+          "type": "varchar(1000)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "pds_completions",
+      "primary_key": [
+        "task_id"
+      ],
+      "columns": [
+        {
+          "name": "task_id",
+          "type": "bigint PK FK pds_tasks.id",
+          "nullable": false
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamptz",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "pds_reviews",
+      "primary_key": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint identity PK",
+          "nullable": false
+        },
+        {
+          "name": "plan_id",
+          "type": "bigint unique FK pds_plans.id",
+          "nullable": false
+        },
+        {
+          "name": "improvement",
+          "type": "varchar(1000)",
+          "nullable": false
+        },
+        {
+          "name": "next_plan_id",
+          "type": "bigint unique nullable FK pds_plans.id",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "pds_plan_versions.plan_id",
+      "to": "pds_plans.id",
+      "cardinality": "N:1"
+    },
+    {
+      "from": "pds_tasks.plan_id",
+      "to": "pds_plans.id",
+      "cardinality": "N:1"
+    },
+    {
+      "from": "pds_executions.task_id",
+      "to": "pds_tasks.id",
+      "cardinality": "N:1"
+    },
+    {
+      "from": "pds_completions.task_id",
+      "to": "pds_tasks.id",
+      "cardinality": "0..1:1"
+    },
+    {
+      "from": "pds_reviews.plan_id",
+      "to": "pds_plans.id",
+      "cardinality": "0..1:1"
+    },
+    {
+      "from": "pds_reviews.next_plan_id",
+      "to": "pds_plans.id",
+      "cardinality": "0..1:1"
+    }
+  ],
+  "date_rules": {
+    "plan_period": "inclusive start_date to end_date; date only, KST calendar",
+    "due_date": "KST calendar date; overdue iff due_date < today in Asia/Seoul and no active completion",
+    "execution": "UI datetime-local interpreted as Asia/Seoul; DB timestamptz; API UTC ISO 8601; UI KST",
+    "duration": "integer minutes; 1..100000; actual <= elapsed wall-clock minutes; future finish rejected",
+    "period_scope": "select a plan (its inclusive dates label the period); all nondeleted tasks in the plan, independent of task due dates and execution dates"
+  },
+  "aggregation_rules": {
+    "planned": "count nondeleted tasks for selected plan",
+    "completed": "count nondeleted tasks with active completion row",
+    "overdue": "count incomplete nondeleted tasks whose due_date precedes KST today",
+    "blocked": "count distinct nondeleted tasks with >=1 nonblank blocker execution",
+    "estimated_minutes": "sum estimated_minutes of nondeleted tasks, not plan estimate",
+    "actual_minutes": "sum actual_minutes of executions attached to nondeleted tasks",
+    "difference_minutes": "actual_minutes minus estimated_minutes; empty sum = 0",
+    "evidence": "each metric returns its underlying rows; difference returns tasks and executions"
+  },
+  "integrity": {
+    "plan_history": "append original v1 and each update in same transaction; composite PK plan_id/version; plan row locked",
+    "completion": "PK task_id + ON CONFLICT DO NOTHING; task row lock serializes complete/reopen; undo removes active completion; execution history is separate",
+    "execution": "unique request_id; retries do not duplicate execution",
+    "delete": "soft-delete task; exclude from review, preserve rows in full export",
+    "review": "one saved improvement per plan; next plan receives copy in carryover and link; linked review locked from editing",
+    "auth": "intentionally anonymous for T06; no private data; T07 must enforce ownership separately"
+  }
+}
